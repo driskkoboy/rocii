@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carta Digital</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #000;
+      color: #ff4fa0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 20px;
+      line-height: 1.8;
+      text-align: center;
+      white-space: pre-line;
+    }
+    .text {
+      display: inline-block;
+      border-right: 2px solid #ff4fa0;
+      padding-right: 4px;
+      animation: blinkCursor 1s infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 50% { border-color: #ff4fa0; }
+      51%, 100% { border-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+  <div id="typewriter"></div>
+
+  <script>
+    const text = `las palabras no me bastan,\nlos sentires no me entienden,\ntu mirada toma forma\ny un suspiro no me alcanza.`;
+    const container = document.getElementById('typewriter');
+
+    let i = 0;
+    function type() {
+      if (i < text.length) {
+        container.textContent += text.charAt(i);
+        i++;
+        setTimeout(type, 70); // velocidad de escritura
+      } else {
+        container.classList.add('text');
+      }
+    }
+    type();
+  </script>
+</body>
+</html>
